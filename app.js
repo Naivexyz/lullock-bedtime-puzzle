@@ -271,6 +271,7 @@
             goodnightEl.classList.remove("hidden");
             dusk.style.opacity = "0.78";
             phaseEl.textContent = "Good night.";
+            beginBtn.textContent = "Good night.";
             if (audio && audio.on) {
               var t = audio.ctx.currentTime;
               audio.noiseGain.gain.setTargetAtTime(0, t, 4);
