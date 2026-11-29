@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lullock — the bedtime puzzle that dims you to sleep</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage">
+    <header id="masthead">
+      <h1>Lullock</h1>
+      <p class="tagline">A slow puzzle for the end of the day. No score. No timer. No hurry.</p>
+    </header>
+
+    <section id="puzzle-wrap" aria-label="Night puzzle">
+      <canvas id="puzzle" width="600" height="600"></canvas>
+      <p id="hint">Touch a tile to turn it, gently. Or just watch them settle.</p>
+    </section>
+
+    <section id="controls">
+      <button id="begin" type="button">Begin the evening</button>
+      <button id="sound" type="button" aria-pressed="false">Sound: off</button>
+      <p id="phase">Waiting for you. The room is still bright.</p>
+    </section>
+
+    <section id="breath" class="hidden" aria-live="polite">
+      <div id="breath-circle"><span id="breath-word">breathe in</span></div>
+      <p id="breath-count">Breath 1 of 3</p>
+      <p id="breath-note">In through the nose&hellip; out, slow, through the mouth.</p>
+    </section>
+
+    <p id="goodnight" class="hidden">Good night. The puzzle is done, and so are you.</p>
+  </main>
+
+  <div id="dusk" aria-hidden="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+/* Lullock — a slow, dimming bedtime puzzle. No external resources. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #e8e0d0;
+  background: #141824;
+  background-image: radial-gradient(ellipse at 50% 0%, #2a3350 0%, #141824 70%);
+  display: flex;
+  justify-content: center;
+  transition: background 60s linear;
+}
+
+#stage {
+  width: min(680px, 94vw);
+  padding: 32px 16px 64px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+#masthead h1 {
+  font-weight: normal;
+  letter-spacing: 0.35em;
+  font-size: 2.4rem;
+  margin: 0.2em 0 0.1em;
+  color: #f4ead6;
+}
+
+.tagline {
+  color: #b9b3a4;
+  font-style: italic;
+  margin: 0 0 1.4em;
+}
+
+#puzzle-wrap { position: relative; }
+
+#puzzle {
+  width: min(520px, 88vw);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  box-shadow: 0 0 60px rgba(120, 140, 200, 0.25), 0 8px 30px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  touch-action: none;
+  background: #1b2138;
+}
+
+#hint {
+  color: #9a94a8;
+  font-size: 0.95rem;
+  font-style: italic;
+  margin: 0.9em 0 0;
+}
+
+#controls { margin-top: 1.6em; }
+
+button {
+  font-family: inherit;
+  font-size: 1.05rem;
+  color: #f4ead6;
+  background: #2c3550;
+  border: 1px solid #4a5578;
+  border-radius: 999px;
+  padding: 0.7em 1.5em;
+  margin: 0.3em;
+  cursor: pointer;
+  transition: background 0.8s ease, border-color 0.8s ease;
+}
+
+button:hover { background: #3a4568; border-color: #6b78a3; }
+button:disabled { opacity: 0.45; cursor: default; }
+
+#phase {
+  color: #b9b3a4;
+  font-style: italic;
+  min-height: 1.4em;
+}
+
+/* Breathing close */
+#breath { margin-top: 1.2em; }
+
+#breath-circle {
+  width: 190px;
+  height: 190px;
+  margin: 0.6em auto;
+  border-radius: 50%;
+  border: 1px solid #8fa3d8;
+  background: radial-gradient(circle, rgba(160, 180, 230, 0.28), rgba(160, 180, 230, 0.05));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 4s ease-in-out, opacity 1s ease;
+}
+
+#breath-word {
+  font-size: 1.25rem;
+  font-style: italic;
+  color: #e8e0d0;
+}
+
+#breath-count, #breath-note { color: #b9b3a4; font-style: italic; }
+
+#goodnight {
+  font-size: 1.3rem;
+  font-style: italic;
+  color: #f4ead6;
+  margin-top: 1.6em;
+  animation: fadein 6s ease both;
+}
+
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+.hidden { display: none; }
+
+/* The dusk veil: a full-screen overlay that deepens as the session goes on.
+   Its opacity is driven slowly by JavaScript, never in a jump. */
+#dusk {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: #05060f;
+  opacity: 0;
+  z-index: 2;
+}
