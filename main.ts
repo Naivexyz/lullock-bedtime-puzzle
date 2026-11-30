@@ -8,9 +8,15 @@
 // ever copy out — never write in place.
 
 import { copyFileSync, mkdirSync, chmodSync, existsSync, statSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join, resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const FILES = ["index.html", "app.js", "style.css"];
+
+// Source files live next to this script. The scoring sandbox runs
+// `node /bot/main.ts` with cwd `/`, so resolve them relative to the
+// script's own directory — never relative to process.cwd().
+const scriptDir = dirname(fileURLToPath(import.meta.url));
 
 const outDir = resolve(process.env.MAKEFUN_OUTPUT_DIR ?? "./output");
 mkdirSync(outDir, { recursive: true });
@@ -18,18 +24,20 @@ mkdirSync(outDir, { recursive: true });
 // Fail fast if any game file is missing — a half-copied game is worse
 // than a loud failure.
 for (const name of FILES) {
-  if (!existsSync(name)) {
+  const src = join(scriptDir, name);
+  if (!existsSync(src)) {
     console.error(`error: missing source file ${name}`);
     process.exit(1);
   }
 }
 
 for (const name of FILES) {
+  const src = join(scriptDir, name);
   const dest = join(outDir, name);
-  copyFileSync(name, dest);
+  copyFileSync(src, dest);
   chmodSync(dest, 0o644);
   // Verify the copy landed whole: byte counts must match the source.
-  const srcBytes = statSync(name).size;
+  const srcBytes = statSync(src).size;
   const dstBytes = statSync(dest).size;
   if (srcBytes !== dstBytes) {
     console.error(`error: ${name} copied ${dstBytes} bytes, expected ${srcBytes}`);
